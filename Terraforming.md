@@ -82,6 +82,13 @@ Run the terraforming script with e.g.
 
     bash terraforming.sh mydomain mydomain.com /srv/myprj 1.20.3.40
 
+## Finishing up
+Some configurations might not have been set automatically.
+At the time of writing the /etc/hosts file is not set:
+
+    vi /etc/hosts
+    127.0.0.1 localhost.localdomain localhost mydomain 
+
 ## Check
 Now you can't login anymore as root. You need to configure ssh login with the new user and the private key.  
 In putty do the following:
