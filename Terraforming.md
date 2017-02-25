@@ -5,7 +5,7 @@ The most common operations are:
 * create a new user for ssh login via public key and no password
 * disable password and root login
 * install apache, tomcat and mod-jk
-* configure apache to serve tomcat pages via mod-jk
+* configure apache to serve tomcat pages via mod-jk and static pages directly
 
 and much more.
 
