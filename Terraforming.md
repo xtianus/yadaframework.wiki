@@ -88,6 +88,12 @@ At the time of writing the /etc/hosts file is not set:
     vi /etc/hosts
     127.0.0.1 localhost.localdomain localhost mydomain 
 
+You should also check the files in 
+
+    /etc/apache2/sites-available
+
+deleting the ones you don't need.
+
 # Check
 Now you can't login anymore as root. You need to configure ssh login with the new user and the private key.  
 In putty do the following:
