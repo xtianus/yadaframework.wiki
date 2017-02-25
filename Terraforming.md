@@ -2,7 +2,7 @@
 By the term "terraforming" we mean the initial automatic setup of a brand new Ubuntu server.
 The setup will install needed software, create an admin user, tweak some system configurations.
 The most common operations are:
-* create a new user for ssh login via public key
+* create a new user for ssh login via public key and no password
 * disable password and root login
 * install apache, tomcat and mod-jk
 * configure apache to serve tomcat pages via mod-jk
