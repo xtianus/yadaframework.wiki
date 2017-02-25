@@ -1,4 +1,4 @@
-# Terraforming
+# Purpose
 By the term "terraforming" we mean the initial automatic setup of a brand new Ubuntu server.
 The setup will install needed software, create an admin user, tweak some system configurations.
 The most common operations are:
@@ -9,7 +9,7 @@ The most common operations are:
 
 and much more.
 
-## Preparation
+# Preparation
 Decide which user you want to create on the server. It is good practice to use something different than "root" to log via ssh, to improve security. Let's assume it will be "myuser".
 
 Create a public/private key pair for the user. [TODO link to info]  
@@ -59,8 +59,7 @@ Then copy
 
 somewhere on the server, like in /tmp or /root (to preserve them for reference).
 
-## Launch
-
+# Launch
 Get into the script folder (we assume it's /root) and run it:
 
     cd /root
@@ -82,14 +81,14 @@ Run the terraforming script with e.g.
 
     bash terraforming.sh mydomain mydomain.com /srv/myprj 1.20.3.40
 
-## Finishing up
+# Finishing up
 Some configurations might not have been set automatically.
 At the time of writing the /etc/hosts file is not set:
 
     vi /etc/hosts
     127.0.0.1 localhost.localdomain localhost mydomain 
 
-## Check
+# Check
 Now you can't login anymore as root. You need to configure ssh login with the new user and the private key.  
 In putty do the following:
 * Set the Host Name
