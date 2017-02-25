@@ -1,6 +1,13 @@
 # Terraforming
-By the term "terraforming" we mean the initial setup of a brand new Ubuntu server.
+By the term "terraforming" we mean the initial automatic setup of a brand new Ubuntu server.
 The setup will install needed software, create an admin user, tweak some system configurations.
+The most common operations are:
+* create a new user for ssh login via public key
+* disable password and root login
+* install apache, tomcat and mod-jk
+* configure apache to serve tomcat pages via mod-jk
+
+and much more.
 
 ## Preparation
 Decide which user you want to create on the server. It is good practice to use something different than "root" to log via ssh, to improve security. Let's assume it will be "myuser".
@@ -57,7 +64,7 @@ somewhere on the server, like in /tmp or /root (to preserve them for reference).
 Get into the script folder (we assume it's /root) and run it:
 
     cd /root
-    ./terraforming.sh
+    bash terraforming.sh
 
 You will be given the syntax, that currently is
 
@@ -73,6 +80,28 @@ The parameters are:
 
 Run the terraforming script with e.g.
 
-    ./terraforming.sh mydomain mydomain.com /srv/myprj 1.20.3.40
+    bash terraforming.sh mydomain mydomain.com /srv/myprj 1.20.3.40
+
+## Check
+Now you can't login anymore as root. You need to configure ssh login with the new user and the private key.  
+In putty do the following:
+* Set the Host Name
+* In "Window" set a higher "Lines of scrollback" value (e.g. 20000)
+* In "Window > Translation" set the "Remote character set" to UTF-8
+* In "Connection > Data" set the "Auto-login username" to e.g. myuser
+* In "Connection > SSH > Auth > Private key file for authentication" browse to your private ppk file you saved previously, e.g. "myuser.ppk"
+* In "Session" set a name in "Saved Sessions" and Save
+* Open
+
+You should enter the server with no further prompts.
+
+The initial login screen shows a framed hostname. If the frame is not right you can edit it with
+
+    sudo vi /etc/bash.bashrc
+
+Scroll to the bottom of the file and change the echo.
+
+
+
 
 
