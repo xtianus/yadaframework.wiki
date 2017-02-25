@@ -27,3 +27,11 @@ You will be given the syntax, that currently is
 
     terraforming.sh <hostname> <virtualHost> <projectBasePath> [<myip>] [<deployOptions>]
 
+The parameters are:
+
+* `<hostname>`: the value to set for /etc/hostname and Apache servername, but only if cfgHostname=true (see later)
+* `<virtualHost>`: the Apache virtual host to set
+* `<projectBasePath>`: where all the project files will go locally
+* `[<myip>]`: the public IP address, useful when it can't be detected
+* `[<deployOptions>]`: override the terraforming.cfg values
+
