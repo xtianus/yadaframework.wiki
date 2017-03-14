@@ -36,10 +36,16 @@ apply plugin: 'net.yadaframework.tools'
 
 eclipse {
 	wtp {
-    	component {
-    		// Set the needed context path here
-			contextPath = '/'
-		}
+    	    component {
+		contextPath = '/'
+	    }
+	    facet {
+		facet name: 'jst.web', version: '3.1'
+		def oldJstWebFacet = facets.findAll {
+                    it.name == 'jst.web' && it.version == '2.4'
+                }
+                facets.removeAll(oldJstWebFacet)
+	    }
 	}
 }
 
@@ -50,6 +56,8 @@ yadaInit {
 	dbPasswords = ['dev': 'mydevpwd', 'col': 'mycolpwd', 'prod': 'myprodpwd']
 }
 ```
+
+(wtp syntax [here](https://docs.gradle.org/current/dsl/org.gradle.plugins.ide.eclipse.model.EclipseWtpComponent.html) and [here](https://docs.gradle.org/current/dsl/org.gradle.plugins.ide.eclipse.model.EclipseWtpFacet.html))
 
 * Replace settings.gradle with the following:
 ```
