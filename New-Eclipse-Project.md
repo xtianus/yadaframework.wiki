@@ -106,9 +106,63 @@ This setup is needed to use YadaWeb class files directly instead of going throug
 * edit the generated .xml/.html files to suit your needs. You can skip the "tst" and "prod" files until you're ready to deploy to a test/production server
   * the `env/dev` and `env/prod` folders now have a couple of script files that you can use to create the initial database and db user
   * the `/src/main/resources/template/email` folder now contains some typical email templates that you can decide to delete or customize
+* add the following to your build.gradle file:
+```
+compileJava.options.encoding = 'UTF-8'
+compileTestJava.options.encoding = 'UTF-8'
 
+def YadaWebLib = "$projectDir/../../yadaframework/YadaWeb";
 
+repositories {
+	jcenter()
+	mavenLocal()
+	mavenCentral()
+}
 
+dependencies {
+	compile	project('YadaWeb')
+	
+	compile	'org.springframework:spring-webmvc:4.+',
+		'org.springframework:spring-context-support:4.+',
+		'org.springframework.data:spring-data-jpa:1.+',
+		'org.springframework.security:spring-security-web:4.+',
+		'org.springframework.security:spring-security-config:4.+',
+		'org.hibernate:hibernate-entitymanager:5.+',
+		'org.hibernate:hibernate-validator:5.+',
+		'org.thymeleaf:thymeleaf-spring4:3.+',
+		'org.thymeleaf.extras:thymeleaf-extras-springsecurity4:3.+',
+		'nz.net.ultraq.thymeleaf:thymeleaf-layout-dialect:2.+', 
+		'mysql:mysql-connector-java:5.+',
+		'org.apache.commons:commons-configuration2:2.+',
+		'org.apache.commons:commons-lang3:3.+',
+		'commons-collections:commons-collections:3.+',
+		'org.apache.tomcat:tomcat-servlet-api:8.+',
+		'commons-fileupload:commons-fileupload:1.+',
+		'org.apache.commons:commons-exec:1.3',
+		'com.sun.mail:javax.mail:1.+',
+		'org.jsoup:jsoup:1.+',
+		'com.fasterxml.jackson.core:jackson-annotations:2.+',
+		'com.fasterxml.jackson.core:jackson-core:2.+',
+		'com.fasterxml.jackson.core:jackson-databind:2.+',
+		'joda-time:joda-time:2.+'
+	
+	// http://search.maven.org/#artifactdetails%7Ccommons-beanutils%7Ccommons-beanutils%7C1.9.2%7Cjar
+	runtime 'commons-beanutils:commons-beanutils:1.9.2'
+	// http://search.maven.org/#artifactdetails%7Ccommons-jxpath%7Ccommons-jxpath%7C1.3%7Cjar
+	runtime 'commons-jxpath:commons-jxpath:1.3'
+		
+    testCompile 'junit:junit:4.12'
+}
+
+task listJars {
+	doLast {
+		configurations.compile.each { File file -> println file.name }
+	}
+}
+```
+
+* you can add all the dependencies that you need. When you're done, run the `gradle listJars` task to see what jars have been pulled in. Pay attention to any alpha releases that might have sneaked in and remove them by specifying a complete version number for the library
+* run either the `gradle eclipse` task again, or more simply click the `Gradle > Refresh Gradle Project` menu item
 
 
 
