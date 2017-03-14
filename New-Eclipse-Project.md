@@ -186,6 +186,8 @@ task dbSchema(dependsOn: [classes], type: net.yadaframework.tools.YadaCreateDbSc
 }
 ```
 * run the /env/dev/dropAndCreateDatabase.bat (or a linux equivalent) each time you want to create a new empty database with the generated schema
+* create a new Tomcat Server in Eclipse and add the ExamplePrj project, then start it
+* if the server starts with no errors, you can see the home page placeholder at http://localhost:8080/
 
 
 
