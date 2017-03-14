@@ -164,7 +164,7 @@ task listJars {
 * you can add all the dependencies that you need. When you're done, run the `gradle listJars` task to see what jars have been pulled in. Pay attention to any alpha releases that might have sneaked in and remove them by specifying a complete version number for the library
 * run either the `gradle eclipse` task again, or more simply click the `Gradle > Refresh Gradle Project` menu item
 * create the local database by running the scripts inside `env/dev` (if you're not on windows, just copy the content and adapt it to your platform)
-* create the database schema by adding the following to `build.gradle` and running the `dbSchema` task:
+* create the database schema by adding the following to `build.gradle` and running the `gradle dbSchema` task:
 ```
 configurations {
 	hibtools
@@ -185,6 +185,7 @@ task dbSchema(dependsOn: [classes], type: net.yadaframework.tools.YadaCreateDbSc
 	outputfilename = "${acronym}.sql"
 }
 ```
+* run the /env/dev/dropAndCreateDatabase.bat (or a linux equivalent) each time you want to create a new empty database with the generated schema
 
 
 
