@@ -122,36 +122,10 @@ repositories {
 dependencies {
 	compile	project('YadaWeb')
 	
-	compile	'org.springframework:spring-webmvc:4.+',
-		'org.springframework:spring-context-support:4.+',
-		'org.springframework.data:spring-data-jpa:1.+',
-		'org.springframework.security:spring-security-web:4.+',
-		'org.springframework.security:spring-security-config:4.+',
-		'org.hibernate:hibernate-entitymanager:5.+',
-		'org.hibernate:hibernate-validator:5.+',
-		'org.thymeleaf:thymeleaf-spring4:3.+',
-		'org.thymeleaf.extras:thymeleaf-extras-springsecurity4:3.+',
-		'nz.net.ultraq.thymeleaf:thymeleaf-layout-dialect:2.+', 
-		'mysql:mysql-connector-java:5.+',
-		'org.apache.commons:commons-configuration2:2.+',
-		'org.apache.commons:commons-lang3:3.+',
-		'commons-collections:commons-collections:3.+',
-		'org.apache.tomcat:tomcat-servlet-api:8.+',
-		'commons-fileupload:commons-fileupload:1.+',
-		'org.apache.commons:commons-exec:1.3',
-		'com.sun.mail:javax.mail:1.+',
-		'org.jsoup:jsoup:1.+',
-		'com.fasterxml.jackson.core:jackson-annotations:2.+',
-		'com.fasterxml.jackson.core:jackson-core:2.+',
-		'com.fasterxml.jackson.core:jackson-databind:2.+',
-		'joda-time:joda-time:2.+'
+	// Add here any library that you might need
+	// compile	'joda-time:joda-time:2.+'
 	
-	// http://search.maven.org/#artifactdetails%7Ccommons-beanutils%7Ccommons-beanutils%7C1.9.2%7Cjar
-	runtime 'commons-beanutils:commons-beanutils:1.9.2'
-	// http://search.maven.org/#artifactdetails%7Ccommons-jxpath%7Ccommons-jxpath%7C1.3%7Cjar
-	runtime 'commons-jxpath:commons-jxpath:1.3'
-		
-    testCompile 'junit:junit:4.12'
+	testCompile 'junit:junit:4.12'
 }
 
 task listJars {
