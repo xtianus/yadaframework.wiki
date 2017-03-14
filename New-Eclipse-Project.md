@@ -1,3 +1,15 @@
+The following procedure will guide you through the creation of a new Eclipse project for your web app.
+At the end you will have a Web Project that can be run in a Java EE server (e.g. Tomcat) with all the needed layers set up and ready for customization:
+* Database access layer with transactions (Hibernate / JPA / Spring)
+* Web application controller (Spring)
+* Page templates (Thymeleaf)
+* Security (Spring)
+
+You will also have a basic deployment procedure already set up:
+* Database schema generator
+* Configurations for development, test and production
+* Deployment script
+
 These are the steps needed to create a new Eclipse project that uses the Yada Framework.
 
 * Add the Buildship plugin to Eclipse
@@ -55,7 +67,7 @@ yadaInit {
 	projectName = rootProject.name
 	acronym = project.acronym
 	basePackage = 'com.example'
-	dbPasswords = ['dev': 'mydevpwd', 'col': 'mycolpwd', 'prod': 'myprodpwd']
+	dbPasswords = ['dev': 'mydevpwd', 'tst': 'mytstpwd', 'prod': 'myprodpwd']
 }
 ```
 
