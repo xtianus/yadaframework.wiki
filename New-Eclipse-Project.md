@@ -84,5 +84,13 @@ This setup is needed to use YadaWeb class files directly instead of going throug
   * `src/main/java`
   * `src/main/webapp`
 * run `gradle -q eclipse`, either from a command prompt or from the "Eclipse gradle tasks" view (under Gradle Tasks > ExamplePrj > ide > eclipse)
+* run the "YadaTools - uploadArchives" gradle task so that the latest version of the YadaTools library is loaded to the local maven repository. The task should already be available in "Run > Run Configurations..." but can also be run from the command line with `gradle uploadArchives` from inside the YadaTools project folder
+* from the "ExamplePrj" folder run the task `gradle yadaInit`
+  * This task will add the java core Spring configuration and some default files that will have to be either deleted or customised
+  * You can run the task multiple times and it will never overwrite existing files: to revert a change, delete the file and run the task again
+
+
+
+
 
 
