@@ -34,6 +34,15 @@ buildscript {
 }
 apply plugin: 'net.yadaframework.tools'
 
+eclipse {
+	wtp {
+    	component {
+    		// Set the needed context path here
+			contextPath = '/'
+		}
+	}
+}
+
 yadaInit {
 	projectName = rootProject.name
 	acronym = project.acronym
@@ -49,9 +58,9 @@ include 'YadaWeb'
 project(':YadaWeb').projectDir = "../../yadaframework/YadaWeb" as File
 
 ```
-This assumes that you cloned the yadaframework repository in the same folder of your project repository, like:
+This assumes that you cloned the yadaframework repository in the same root folder of your project repository, like:
 ```
-basefolder
+rootfolder
      |--------- exampleProject
                       |--------- .git
                       |--------- ExamplePrj
@@ -59,4 +68,11 @@ basefolder
                       |--------- .git
                       |--------- YadaWeb
 ```
+This setup is needed to use YadaWeb class files directly instead of going through the jar, and is handy when you plan to work on the YadaWeb sources to fix and improve them.
+
+* ensure you have these folders in your project before the next step:
+ * `src/main/java`
+ * `src/main/webapp`
+* run `gradle -q eclipse`, either from a command prompt or from the "Eclipse gradle tasks" view (under Gradle Tasks > ExamplePrj > ide > eclipse)
+
 
