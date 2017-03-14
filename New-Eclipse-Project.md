@@ -163,6 +163,28 @@ task listJars {
 
 * you can add all the dependencies that you need. When you're done, run the `gradle listJars` task to see what jars have been pulled in. Pay attention to any alpha releases that might have sneaked in and remove them by specifying a complete version number for the library
 * run either the `gradle eclipse` task again, or more simply click the `Gradle > Refresh Gradle Project` menu item
+* create the local database by running the scripts inside `env/dev` (if you're not on windows, just copy the content and adapt it to your platform)
+* create the database schema by adding the following to `build.gradle` and running the `dbSchema` task:
+```
+configurations {
+	hibtools
+}
+
+dependencies {
+	hibtools (project('YadaWeb')) {
+		exclude group: 'org.hibernate' // Just in case the hibernate version differs
+	}
+	hibtools files("$buildDir/classes/main")
+	hibtools 'org.hibernate:hibernate-tools:5.+',
+		'mysql:mysql-connector-java:5.+',
+		'ch.qos.logback:logback-classic:1.+',
+		'org.springframework.security:spring-security-web:4.+'
+}
+
+task dbSchema(dependsOn: [classes], type: net.yadaframework.tools.YadaCreateDbSchemaTask) {
+	outputfilename = "${acronym}.sql"
+}
+```
 
 
 
