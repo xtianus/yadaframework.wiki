@@ -103,6 +103,10 @@ This setup is needed to use YadaWeb class files directly instead of going throug
 * from the "ExamplePrj" folder run the task `gradle yadaInit`
   * This task will add the java core Spring configuration and some default files that will have to be either deleted or customised
   * You can run the task multiple times and it will never overwrite existing files: to revert a change, delete the file and run the task again
+* edit the generated .xml/.html files to suit your needs. You can skip the "tst" and "prod" files until you're ready to deploy to a test/production server
+  * the `env/dev` and `env/prod` folders now have a couple of script files that you can use to create the initial database and db user
+  * the `/src/main/resources/template/email` folder now contains some typical email templates that you can decide to delete or customize
+
 
 
 
