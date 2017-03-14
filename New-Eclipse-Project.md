@@ -71,8 +71,8 @@ rootfolder
 This setup is needed to use YadaWeb class files directly instead of going through the jar, and is handy when you plan to work on the YadaWeb sources to fix and improve them.
 
 * ensure you have these folders in your project before the next step:
- * `src/main/java`
- * `src/main/webapp`
+  * `src/main/java`
+  * `src/main/webapp`
 * run `gradle -q eclipse`, either from a command prompt or from the "Eclipse gradle tasks" view (under Gradle Tasks > ExamplePrj > ide > eclipse)
 
 
