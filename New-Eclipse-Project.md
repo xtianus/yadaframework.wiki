@@ -41,6 +41,8 @@ eclipse {
 	    }
 	    facet {
 		facet name: 'jst.web', version: '3.1'
+		// This is a workaround to remove the old facet from 
+		// .settings/org.eclipse.wst.common.project.facet.core.xml
 		def oldJstWebFacet = facets.findAll {
                     it.name == 'jst.web' && it.version == '2.4'
                 }
