@@ -21,7 +21,7 @@ These are the steps needed to create a new Eclipse project that uses the Yada Fr
 
 * Replace build.gradle with the following:
 ```
-ext.acronym = 'exap'
+ext.acronym = 'myprj'
 apply plugin: 'war'
 apply plugin: 'eclipse-wtp'
 buildscript {
@@ -35,9 +35,28 @@ buildscript {
 apply plugin: 'net.yadaframework.tools'
 
 yadaInit {
-	projectName = 'ExamplePrj'
+	projectName = rootProject.name
 	acronym = project.acronym
 	basePackage = 'com.example'
-	dbPasswords = ['dev': 'devpwd', 'col': 'colpwd', 'prod': 'prodpwd']
+	dbPasswords = ['dev': 'mydevpwd', 'col': 'mycolpwd', 'prod': 'myprodpwd']
 }
 ```
+
+* Replace settings.gradle with the following:
+```
+rootProject.name = 'ExamplePrj'
+include 'YadaWeb'
+project(':YadaWeb').projectDir = "../../yadaframework/YadaWeb" as File
+
+```
+This assumes that you cloned the yadaframework repository in the same folder of your project repository, like:
+```
+basefolder
+     |--------- exampleProject
+                      |--------- .git
+                      |--------- ExamplePrj
+     |--------- yadaframework
+                      |--------- .git
+                      |--------- YadaWeb
+```
+
