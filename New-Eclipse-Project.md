@@ -141,18 +141,14 @@ task listJars {
 * create the database schema by adding the following to `build.gradle` and running the `gradle dbSchema` task:
 ```
 configurations {
-	hibtools
+	hibtools {
+		extendsFrom configurations.compile
+	}
 }
 
 dependencies {
-	hibtools (project('YadaWeb')) {
-		exclude group: 'org.hibernate' // Just in case the hibernate version differs
-	}
-	hibtools files("$buildDir/classes/main")
-	hibtools 'org.hibernate:hibernate-tools:5.+',
-		'mysql:mysql-connector-java:5.+',
-		'ch.qos.logback:logback-classic:1.+',
-		'org.springframework.security:spring-security-web:4.+'
+	hibtools files("$buildDir/classes/main") // Needed for yadaPersistenceUnit
+	hibtools 'org.hibernate:hibernate-tools:5.+'
 }
 
 task dbSchema(dependsOn: [classes], type: net.yadaframework.tools.YadaCreateDbSchemaTask) {
