@@ -74,7 +74,11 @@ yadaInit {
 
 (wtp syntax [here](https://docs.gradle.org/current/dsl/org.gradle.plugins.ide.eclipse.model.EclipseWtpComponent.html) and [here](https://docs.gradle.org/current/dsl/org.gradle.plugins.ide.eclipse.model.EclipseWtpFacet.html))
 
-The default environments are "dev" for "Development", "tst" for "Test" and "prod" for "Production". You can rename them (or also add/remove some) using the "envs" property as shown above, but the envs array must always have the "development" environtment first and the "production" environment last in order to produce a correct configuration.xml file. For a list of all other options for the yadaInit task see `/YadaTools/src/main/groovy/net/yadaframework/tools/YadaProject.groovy`
+The default environments are "dev" for "Development", "tst" for "Test" and "prod" for "Production". You can rename them (or also add/remove some) using the "envs" property as shown above, but the envs array must always have the "development" environtment first and the "production" environment last in order to produce a correct configuration.xml file. 
+
+[TODO: YadaConfiguration.isProductionEnvironment() and similar methods should use the configured environment names]
+
+For a list of all other options for the yadaInit task see `/YadaTools/src/main/groovy/net/yadaframework/tools/YadaProject.groovy`
 
 * Replace settings.gradle with the following:
 ```
