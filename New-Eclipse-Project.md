@@ -87,7 +87,8 @@ For a list of all other options for the yadaInit task see `/YadaTools/src/main/g
 rootProject.name = 'ExamplePrj'
 include 'YadaWeb'
 project(':YadaWeb').projectDir = "../../yadaframework/YadaWeb" as File
-
+include 'YadaWebSecurity'
+project(':YadaWebSecurity').projectDir = "../../yadaframework/YadaWebSecurity" as File
 ```
 This assumes that you cloned the yadaframework repository in the same root folder of your project repository, like:
 ```
@@ -98,8 +99,10 @@ rootfolder
      |--------- yadaframework
                       |--------- .git
                       |--------- YadaWeb
+                      |--------- YadaWebSecurity
 ```
 This setup is needed to use YadaWeb class files directly instead of going through the jar, and is handy when you plan to work on the YadaWeb sources to fix and improve them.
+The YadaWebSecurity project is needed only if you plan to implement a password-protected restricted section, otherwise it can be skipped.
 
 * ensure you have these folders in your project before the next step:
   * `src/main/java`
