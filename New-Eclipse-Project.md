@@ -29,6 +29,7 @@ These are the steps needed to create a new Eclipse project that uses the Yada Fr
 /.settings/
 /.classpath
 /.project
+!gradle-wrapper.jar
 ```
 
 * Replace build.gradle with the following:
