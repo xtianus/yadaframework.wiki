@@ -33,7 +33,7 @@ These are the steps needed to create a new Eclipse project that uses the Yada Fr
 
 * Replace build.gradle with the following:
 ```
-ext.acronym = 'myprj'
+ext.acronym = '**myprj**'
 apply plugin: 'war'
 apply plugin: 'eclipse-wtp'
 buildscript {
@@ -66,13 +66,15 @@ eclipse {
 yadaInit {
 	projectName = rootProject.name
 	acronym = project.acronym
-	basePackage = 'com.example'
-	dbPasswords = ['dev': 'mydevpwd', 'tst': 'mytstpwd', 'prod': 'myprodpwd']
-	envs=['dev', 'tst', 'prod']
+	basePackage = '**com.example**'
+	dbPasswords = [**'dev': 'mydevpwd', 'tst': 'mytstpwd', 'prod': 'myprodpwd'**]
+	envs=[**'dev', 'tst', 'prod'**]
 }
 ```
 
 (wtp syntax [here](https://docs.gradle.org/current/dsl/org.gradle.plugins.ide.eclipse.model.EclipseWtpComponent.html) and [here](https://docs.gradle.org/current/dsl/org.gradle.plugins.ide.eclipse.model.EclipseWtpFacet.html))
+
+The items in **bold **should be edited.
 
 The default environments are "dev" for "Development", "tst" for "Test" and "prod" for "Production". You can rename them (or also add/remove some) using the "envs" property as shown above, but the envs array must always have the "development" environtment first and the "production" environment last in order to produce a correct configuration.xml file. 
 
