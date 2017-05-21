@@ -85,15 +85,17 @@ repositories {
 }
 
 dependencies {
+
+	// Add here any library that you might need (then run "Refresh Gradle Project")
+	// compile	'joda-time:joda-time:2.+'
+
 	compile project(':YadaWeb'), project(':YadaWebSecurity'),
 		'org.springframework:spring-webmvc:4.3.7.RELEASE',
 		'org.springframework:spring-context-support:4.3.7.RELEASE',
 		'org.springframework.data:spring-data-jpa:1.11.1.RELEASE',
 		'org.springframework.security:spring-security-web:4.2.2.RELEASE',
+		'org.hibernate:hibernate-entitymanager:5.2.9.Final',
 		'org.thymeleaf:thymeleaf-spring4:3.0.3.RELEASE'
-
-	// Add here any library that you might need (then run "Refresh Gradle Project")
-	// compile	'joda-time:joda-time:2.+'
 	
 	// Needed in Tomcat 8 at runtime
 	runtime 'commons-beanutils:commons-beanutils:1.9.2'
@@ -178,6 +180,7 @@ The YadaWebSecurity project is needed only if you plan to implement a password-p
 # Database Setup
 * create the local database by running the scripts inside `env/dev` (if you're not on windows, just copy the content and adapt it to your platform)
 * create the database schema by running the `gradlew dbSchema` task
+    * If you can't connect to the database check that /src/main/resources/META-INF/persistence.xml (and /src/main/webapp/META-INF/context.xml) has the right credentials
 * run the /env/dev/dropAndCreateDatabase.bat (or a linux equivalent) each time you want to create a new empty database with the generated schema
 * create a new Tomcat Server in Eclipse and add the ExamplePrj project, then start it
 * if the server starts with no errors, you can see the homepage placeholder at http://localhost:8080/
