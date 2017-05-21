@@ -45,6 +45,11 @@ buildscript {
 		classpath 'net.yadaframework:YadaTools:+'
 	}                    
 }
+
+plugins {
+	id 'org.hidetake.ssh' version '2.+'
+}
+
 apply plugin: 'net.yadaframework.tools'
 
 eclipse {
@@ -62,6 +67,27 @@ eclipse {
                 facets.removeAll(oldJstWebFacet)
 	    }
 	}
+}
+
+
+compileJava.options.encoding = 'UTF-8'
+compileTestJava.options.encoding = 'UTF-8'
+
+def YadaWebLib = "$projectDir/../../yadaframework/YadaWeb";
+
+repositories {
+    jcenter()
+	mavenLocal()
+}
+
+dependencies {
+	compile project(':YadaWeb'), project(':YadaWebSecurity')
+	
+	// Needed in Tomcat 8 at runtime
+	runtime 'commons-beanutils:commons-beanutils:1.9.2'
+	runtime 'commons-jxpath:commons-jxpath:1.3'
+		
+    testCompile 'junit:junit:4.12'
 }
 
 yadaInit {
@@ -103,16 +129,17 @@ rootfolder
                       |--------- YadaWebSecurity
 ```
 This setup is needed to use YadaWeb class files directly instead of going through the jar, and is handy when you plan to work on the YadaWeb sources to fix and improve them.
-The YadaWebSecurity project is needed only if you plan to implement a password-protected restricted section, otherwise it can be skipped.
+The YadaWebSecurity project is needed only if you plan to implement a password-protected restricted section, otherwise it can be omitted.
 
 * ensure you have these folders in your project before the next step:
   * `src/main/java`
   * `src/main/webapp`
-* run `gradle -q eclipse`, either from a command prompt or from the "Eclipse gradle tasks" view (under Gradle Tasks > ExamplePrj > ide > eclipse)
-* run the "YadaTools - uploadArchives" gradle task so that the latest version of the YadaTools library is loaded to the local maven repository. The task should already be available in "Run > Run Configurations..." but can also be run from the command line with `gradle uploadArchives` from inside the YadaTools project folder
-* from the "ExamplePrj" folder run the task `gradle yadaInit`
+* run `gradlew -q eclipse`, either from a command prompt or from the "Eclipse gradle tasks" view (under Gradle Tasks > ExamplePrj > ide > eclipse)
+* run the "YadaTools - uploadArchives" gradle task (under Gradle Tasks > YadaTools > upload > uploadArchives) so that the latest version of the YadaTools library is loaded to the local maven repository. The task should already be available in "Run > Run Configurations..." but can also be run from the command line with `gradle uploadArchives` from inside the YadaTools project folder
+* from the "ExamplePrj" folder run the task `gradlew yadaInit`
   * This task will add the java core Spring configuration and some default files that will have to be either deleted or customised
   * You can run the task multiple times and it will never overwrite existing files: to revert a change, delete the file and run the task again
+* run either the `gradle eclipse` task, or more simply click the `Gradle > Refresh Gradle Project` project menu item in order to import all jar dependencies thus clearing compilation errors
 * edit the generated .xml/.html files to suit your needs. You can skip the "tst" and "prod" files until you're ready to deploy to a test/production server
   * the `env/dev` and `env/prod` folders now have a couple of script files that you can use to create the initial database and db user
   * the `/src/main/resources/template/email` folder now contains some typical email templates that you can decide to delete or customize
