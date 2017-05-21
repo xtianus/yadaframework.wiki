@@ -1,3 +1,4 @@
+# Introduction
 The following procedure will guide you through the creation of a new Eclipse project for your web app.
 At the end you will have a Web Project that can be run in a Java EE server (e.g. Tomcat) with all the needed layers set up and ready for customization:
 * Database access layer with transactions (Hibernate / JPA / Spring)
@@ -10,6 +11,7 @@ You will also have a basic deployment procedure already set up:
 * Configurations for development, test and production
 * Deployment script
 
+# The Project Skeleton
 These are the steps needed to create a new Eclipse project that uses the Yada Framework.
 
 * Add a Tomcat server to Eclipse
@@ -32,11 +34,10 @@ These are the steps needed to create a new Eclipse project that uses the Yada Fr
 !gradle-wrapper.jar
 ```
 
+#The Build File
 * Replace build.gradle with the following:
+
 ```
-ext.acronym = '**myprj**'
-apply plugin: 'war'
-apply plugin: 'eclipse-wtp'
 buildscript {
 	repositories {
 		mavenLocal()
@@ -47,10 +48,14 @@ buildscript {
 }
 
 plugins {
-	id 'org.hidetake.ssh' version '2.+'
+	id 'org.hidetake.ssh' version '2.7.0'
 }
 
+ext.acronym = '**myprj**'
+apply plugin: 'war'
+apply plugin: 'eclipse-wtp'
 apply plugin: 'net.yadaframework.tools'
+apply plugin: 'org.hidetake.ssh' 		// https://gradle-ssh-plugin.github.io
 
 eclipse {
 	wtp {
@@ -69,7 +74,6 @@ eclipse {
 	}
 }
 
-
 compileJava.options.encoding = 'UTF-8'
 compileTestJava.options.encoding = 'UTF-8'
 
@@ -82,6 +86,9 @@ repositories {
 
 dependencies {
 	compile project(':YadaWeb'), project(':YadaWebSecurity')
+
+	// Add here any library that you might need (then run "Refresh Gradle Project")
+	// compile	'joda-time:joda-time:2.+'
 	
 	// Needed in Tomcat 8 at runtime
 	runtime 'commons-beanutils:commons-beanutils:1.9.2'
@@ -96,6 +103,19 @@ yadaInit {
 	basePackage = '**com.example**'
 	dbPasswords = [**'dev': 'mydevpwd', 'tst': 'mytstpwd', 'prod': 'myprodpwd'**]
 	envs=[**'dev', 'tst', 'prod'**]
+}
+
+configurations {
+	hibtools {
+		extendsFrom configurations.compile
+	}
+}
+dependencies {
+	hibtools files("$buildDir/classes/main") // Needed for yadaPersistenceUnit
+	hibtools 'org.hibernate:hibernate-tools:5.+'
+}
+task dbSchema(dependsOn: [classes], type: net.yadaframework.tools.YadaCreateDbSchemaTask) {
+	outputfilename = "${acronym}.sql"
 }
 ```
 
@@ -131,6 +151,7 @@ rootfolder
 This setup is needed to use YadaWeb class files directly instead of going through the jar, and is handy when you plan to work on the YadaWeb sources to fix and improve them.
 The YadaWebSecurity project is needed only if you plan to implement a password-protected restricted section, otherwise it can be omitted.
 
+# Code Generation (just a bit)
 * ensure you have these folders in your project before the next step:
   * `src/main/java`
   * `src/main/webapp`
@@ -140,57 +161,20 @@ The YadaWebSecurity project is needed only if you plan to implement a password-p
   * This task will add the java core Spring configuration and some default files that will have to be either deleted or customised
   * You can run the task multiple times and it will never overwrite existing files: to revert a change, delete the file and run the task again
 * run either the `gradle eclipse` task, or more simply click the `Gradle > Refresh Gradle Project` project menu item in order to import all jar dependencies thus clearing compilation errors
+
+# Initial Customization
 * edit the generated .xml/.html files to suit your needs. You can skip the "tst" and "prod" files until you're ready to deploy to a test/production server
   * the `env/dev` and `env/prod` folders now have a couple of script files that you can use to create the initial database and db user
   * the `/src/main/resources/template/email` folder now contains some typical email templates that you can decide to delete or customize
-* add the following to your build.gradle file:
-```
-compileJava.options.encoding = 'UTF-8'
-compileTestJava.options.encoding = 'UTF-8'
 
-def YadaWebLib = "$projectDir/../../yadaframework/YadaWeb";
+* you can add all the dependencies that you need
+* run either the `gradle eclipse` task again, or more simply click the `Gradle > Refresh Gradle Project` project context menu item
 
-repositories {
-	jcenter()
-	mavenLocal()
-	mavenCentral()
-}
-
-dependencies {
-	compile	project('YadaWeb')
-	
-	// Add here any library that you might need
-	// compile	'joda-time:joda-time:2.+'
-	
-	testCompile 'junit:junit:4.12'
-}
-
-task listJars {
-	doLast {
-		configurations.compile.each { File file -> println file.name }
-	}
-}
-```
-
-* you can add all the dependencies that you need. When you're done, run the `gradle listJars` task to see what jars have been pulled in. Pay attention to any alpha releases that might have sneaked in and remove them by specifying a complete version number for the library
-* run either the `gradle eclipse` task again, or more simply click the `Gradle > Refresh Gradle Project` menu item
+# Database Setup
 * create the local database by running the scripts inside `env/dev` (if you're not on windows, just copy the content and adapt it to your platform)
 * create the database schema by adding the following to `build.gradle` and running the `gradle dbSchema` task:
 ```
-configurations {
-	hibtools {
-		extendsFrom configurations.compile
-	}
-}
 
-dependencies {
-	hibtools files("$buildDir/classes/main") // Needed for yadaPersistenceUnit
-	hibtools 'org.hibernate:hibernate-tools:5.+'
-}
-
-task dbSchema(dependsOn: [classes], type: net.yadaframework.tools.YadaCreateDbSchemaTask) {
-	outputfilename = "${acronym}.sql"
-}
 ```
 * run the /env/dev/dropAndCreateDatabase.bat (or a linux equivalent) each time you want to create a new empty database with the generated schema
 * create a new Tomcat Server in Eclipse and add the ExamplePrj project, then start it
