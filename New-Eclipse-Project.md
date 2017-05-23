@@ -122,6 +122,7 @@ dependencies {
 	hibtools 'org.hibernate:hibernate-tools:5.+'
 }
 task dbSchema(dependsOn: [classes], type: net.yadaframework.tools.YadaCreateDbSchemaTask) {
+	inputs.files configurations.hibtools;
 	outputfilename = "${acronym}.sql"
 }
 ```
