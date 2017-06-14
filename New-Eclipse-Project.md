@@ -58,6 +58,18 @@ apply plugin: 'net.yadaframework.tools'
 apply plugin: 'org.hidetake.ssh' 		// https://gradle-ssh-plugin.github.io
 
 eclipse {
+	jdt {
+		sourceCompatibility = 1.8
+		targetCompatibility = 1.8
+		// https://stackoverflow.com/a/35302104/587641
+		file {
+      			File dir = file('.settings')
+      			dir.mkdirs()
+      			File f = file('.settings/org.eclipse.core.resources.prefs')
+      			f.write('eclipse.preferences.version=1\n')
+      			f.append('encoding/<project>=utf-8')
+    		}
+	}
 	wtp {
     	    component {
 		contextPath = '/'
