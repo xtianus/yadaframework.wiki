@@ -66,8 +66,10 @@ eclipse {
       			File dir = file('.settings')
       			dir.mkdirs()
       			File f = file('.settings/org.eclipse.core.resources.prefs')
-      			f.write('eclipse.preferences.version=1\n')
-      			f.append('encoding/<project>=utf-8')
+ 		 	if (!f.exists()) {
+      			 	f.write('eclipse.preferences.version=1\n')
+      			 	f.append('encoding/<project>=utf-8')
+    		 	}
     		}
 	}
 	wtp {
