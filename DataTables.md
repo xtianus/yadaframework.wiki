@@ -19,21 +19,57 @@ You need the following:
 ## @Entity
 The @Entity should be annotated with Jackson's @JsonView in order to return only the needed data:
 
-`@Entity`
-`public class UserProfile {`
-	`public static class SimpleJson{}`
-	
-	`@JsonView(UserProfile.SimpleJson.class)`
-	`@Id`
-	`@GeneratedValue(strategy=GenerationType.IDENTITY)`
-	`private Long id;`
-	
-	`@JsonView(UserProfile.SimpleJson.class)`
-	`private String nome;`
+	@Entity
+	public class UserProfile {
+		public static class SimpleJson{}
+		
+		@JsonView(UserProfile.SimpleJson.class)
+		private String nome;
 
-	`@Column(length=32)`
-	`private String privateStuff;`
-`...`
+		@Column(length=32)
+		private String privateStuff;
+	...
+
+## HTML
+The quickest way to place a DataTable on page is to use a yada snippet:
+
+	<div th:replace="/yada/dataTableCrud(tableId='userTable',columns=${ {'ID','Abilitato','Alias','Email','Nome','Cognome','Tipo','Registrazione','Login'} })"></div>
+
+You could also write the standard DataTable markup of course.
+
+## Javascript
+The yada.dataTableCrud() function initialises the table:
+
+	$(function() {
+		yada.dataTableCrud($('#userTable'), 
+			[[@{/gestione/ajaxUserProfileTablePage}]], 
+			['id', 
+			 {data:'enabled',name:'userCredentials.enabled'}, 
+			 'publicName', 
+			 {data:'email',name:'userCredentials.username'}, 
+			 'nome', 
+			 'cognome', 
+			 {data:'tipo',searchable:false,orderable:false}, 
+			 {data:'registrazione',name:'userCredentials.creationDate'}, 
+			 {data:'loginDate',name:'userCredentials.lastSuccessfulLogin'}, 
+			 ],
+			{
+				"url":[[@{/gestione/ajaxEditUserProfileForm}]],	 // Url for edit button
+				"title": [[#{button.edit}]]   // Tooltip
+			},
+			{
+				"url":[[@{/gestione/ajaxDeleteUserProfile}}]],    	// Url for delete button
+				"title": [[#{button.delete}]]	// Tooltip
+			},
+			[ [ 2, 'desc' ] ], 
+			10);
+	});
+
+
+
+
+
+
 
 TODO
  
