@@ -54,11 +54,11 @@ The yada.dataTableCrud() function initialises the table:
 			 {data:'loginDate',name:'userCredentials.lastSuccessfulLogin'}, 
 			 ],
 			{
-				"url":[[@{/gestione/ajaxEditUserProfileForm}]],	// Url for edit button
+				"url":[[@{/gestione/ajaxEditUserProfileForm}]],	// Url for add/edit button
 				"title": [[#{button.edit}]]   // Tooltip
 			},
 			{
-				"url":[[@{/gestione/ajaxDeleteUserProfile}}]], // Url for delete button
+				"url":[[@{/gestione/ajaxDeleteUserProfile}]], // Url for delete button
 				"title": [[#{button.delete}]]	// Tooltip
 			},
 			[ [ 2, 'desc' ] ], 
@@ -69,12 +69,15 @@ All fields are explained in yada.datatables.js
 
 ## @Controller
 A few lines in the controller implement data fetch and pagination:
+
 	@RequestMapping(value="/ajaxUserProfileTablePage")
 	@JsonView(UserProfile.SimpleJson.class)
 	@ResponseBody public Map<String, Object> ajaxUserProfileTablePage(YadaDatatablesRequest yadaDatatablesRequest, Locale locale) {
 		return yadaDataTableDao.getJsonPage(yadaDatatablesRequest, UserProfile.class, locale);
 	}
 
+## add/edit/delete
+By default there are three big buttons on the bottom for add/edit/delete operations. The respective urls are defined when calling yada.dataTableCrud(). In the example above the delete url is /gestione/ajaxDeleteUserProfile and the add/edit url is /gestione/ajaxEditUserProfileForm.
 
 
 
