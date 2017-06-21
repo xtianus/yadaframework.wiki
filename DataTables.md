@@ -6,7 +6,7 @@ The Yada Framework has some built-in functions to make the use of DataTables eve
 # Quick Tutorial
 Suppose you want to show a table of registered users. The table should allow you to paginate, sort, search, add/delete and edit users.
 
-![DataTable user example](http://studio.ghezzi.net/github-assets/datatable-user.jpg)
+![DataTable user example](http://studio.ghezzi.net/github-assets/datatable-user-small.jpg)
 
 You need the following:
 
