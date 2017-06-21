@@ -77,10 +77,54 @@ A few lines in the controller implement data fetch and pagination:
 	}
 
 ## add/edit/delete
+These operations can be implemented as normal ajax actions.
 By default there are three big buttons on the bottom for add/edit/delete operations. The respective urls are defined when calling yada.dataTableCrud(). In the example above the delete url is /gestione/ajaxDeleteUserProfile and the add/edit url is /gestione/ajaxEditUserProfileForm.
 The same urls are called when clicking on the edit/delete icons at the end of a row.
 
-Delete operations always have a confirmation box.
+Delete operations always have a confirmation box. The controller receives a `Long[] id` of ids to be deleted.
+For Edit operations, the controller receives a single id.
+
+The most convenient way of dealing with add/edit is by means of a @ModelAttribute in the controller:
+
+	@ModelAttribute("userProfile")
+	public UserProfile addUserProfile(@RequestParam(value="id", required=false) Long id) {
+		UserProfile toEdit = null;
+		Exception exception = null;
+		if (id!=null) {
+			try {
+				toEdit = userProfileRepository.findOne(id);
+			} catch (Exception e) {
+				exception = e;
+			}
+			if (toEdit==null) {
+				log.error("Can't find UserProfile with id={} - (creating new)", id, exception);
+			} else {
+				log.debug("UserProfile {}-{} fetched from DB as ModelAttribute", id, toEdit.getPublicName());
+			}
+		}
+		if (toEdit==null) {
+			toEdit = new UserProfile();
+			YadaUserCredentials yadaUserCredentials = new YadaUserCredentials();
+			yadaUserCredentials.changePassword(yadaUtil.generateClearPassword(), passwordEncoder);
+			yadaUserCredentials.setChangePassword(true);
+			yadaUserCredentials.setEnabled(true);
+			toEdit.setUserCredentials(yadaUserCredentials);
+		}
+		return toEdit;
+	}
+
+The userProfile is then injected in the add/edit methods or used to open an initial modal with a form:
+
+	@RequestMapping("/ajaxEditUserProfileForm")
+	public String ajaxEditUserProfileForm() {
+		return "/gestione/fragments/userProfileEditForm";
+	}
+
+	@RequestMapping(value="/ajaxAddOrUpdateUserProfile", params={"yadaconfirmed"})
+	public String ajaxAddOrUpdateUserProfileConfirmed(@ModelAttribute("userProfile") UserProfile userProfile, BindingResult userProfileBinding, Model model) {
+		ValidationUtils.rejectIfEmptyOrWhitespace(userProfileBinding, "userCredentials.username", "validation.value.empty");
+    ...
+
 
 
 TO BE CONTINUED...
