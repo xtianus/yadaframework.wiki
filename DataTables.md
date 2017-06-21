@@ -6,11 +6,8 @@ The Yada Framework has some built-in functions to make the use of DataTables eve
 # Quick Tutorial
 Suppose you want to show a table of registered users. The table should allow you to paginate, sort, search, add/delete and edit users.
 
-<p align="center">
-
 ![DataTable user example](http://studio.ghezzi.net/github-assets/datatable-user-small.jpg)
 
-</p>
 You need the following:
 
 1. an @Entity for users
@@ -19,7 +16,24 @@ You need the following:
 1. a @Controller to return table data as json
 1. classic add/edit/delete code for the elements
 
+## @Entity
+The @Entity should be annotated with Jackson's @JsonView in order to return only the needed data:
 
+`@Entity`
+`public class UserProfile {`
+	`public static class SimpleJson{}`
+	
+	`@JsonView(UserProfile.SimpleJson.class)`
+	`@Id`
+	`@GeneratedValue(strategy=GenerationType.IDENTITY)`
+	`private Long id;`
+	
+	`@JsonView(UserProfile.SimpleJson.class)`
+	`private String nome;`
+
+	`@Column(length=32)`
+	`private String privateStuff;`
+`...`
 
 TODO
  
