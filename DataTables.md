@@ -51,7 +51,7 @@ The yada.dataTableCrud() function initialises the table:
 			 'cognome', 
 			 {data:'tipo',searchable:false,orderable:false}, 
 			 {data:'registrazione',name:'userCredentials.creationDate'}, 
-			 {data:'loginDate',name:'userCredentials.lastSuccessfulLogin'}, 
+			 {data:'loginDate',name:'userCredentials.lastSuccessfulLogin'} 
 			 ],
 			{
 				"url":[[@{/gestione/ajaxEditUserProfileForm}]],	// Url for add/edit button
