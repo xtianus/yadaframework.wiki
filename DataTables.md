@@ -70,6 +70,8 @@ All fields are explained in yada.datatables.js
 ## @Controller
 A few lines in the controller implement data fetch and pagination:
 
+	@Autowired private YadaDataTableDao yadaDataTableDao;
+
 	@RequestMapping(value="/ajaxUserProfileTablePage")
 	@JsonView(UserProfile.SimpleJson.class)
 	@ResponseBody public Map<String, Object> ajaxUserProfileTablePage(YadaDatatablesRequest yadaDatatablesRequest, Locale locale) {
