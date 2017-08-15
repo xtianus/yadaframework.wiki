@@ -48,7 +48,7 @@ buildscript {
 }
 
 plugins {
-	id 'org.hidetake.ssh' version '2.7.0'
+	id 'org.hidetake.ssh' version '2.9.0'
 }
 
 ext.acronym = '**myprj**'
