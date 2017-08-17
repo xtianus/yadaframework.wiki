@@ -124,7 +124,8 @@ yadaInit {
 	basePackage = '**com.example**'
 	dbPasswords = [**'dev': 'mydevpwd', 'tst': 'mytstpwd', 'prod': 'myprodpwd'**]
 	envs=[**'dev', 'tst', 'prod'**]
-        // See /YadaTools/src/main/groovy/net/yadaframework/tools/YadaProject.groovy for more configuration options
+        // See YadaTools/src/main/groovy/net/yadaframework/tools/YadaProject.groovy 
+        // for more configuration options
 }
 
 configurations {
