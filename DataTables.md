@@ -10,11 +10,37 @@ Suppose you want to show a table of registered users. The table should allow you
 
 You need the following:
 
+1. the DataTables css and js
 1. an @Entity for users
 1. some HTML code to place the table
 1. javascript code to initialise and load the table
 1. a @Controller to return table data as json
 1. classic add/edit/delete code for the elements
+
+## DataTables
+This section shows how to setup DataTables using a single local file. Other options include keeping files separate or using a CDN.
+You can download the DataTables needed files from its [download page](https://datatables.net/download/). Typically you'd set the following options: 
+
+* jQuery: no jQuery
+* Styling: Bootstrap + No styling library
+* DataTables: DataTables
+* Extensions: Responsive
+* Minification: Minify
+* Concatenate: Single file
+* CDN: Local files
+
+From the resulting download archive you only have to pick the following files:
+* datatables.min.css
+* datatables.min.js
+
+You can ignore all other files and directories, which are there for reference.
+Copy those two files into webapp/static/datatables-x.y.z where x.y.z is the version number (e.g. datatables-1.10.15).
+You can now load them in your page:
+
+	<link rel="stylesheet" type="text/css" th:href="@{/static/datatables-1.10.15/datatables.min.css}"/>
+	<script th:src="@{/static/datatables-1.10.15/datatables.min.js}"></script>
+
+Using the static folder with a versioned folder name allows for setting a very long browser cache expiration that can be "overridden" when the version number changes.
 
 ## @Entity
 The @Entity should be annotated with Jackson's @JsonView in order to return only the needed data:
