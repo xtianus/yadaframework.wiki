@@ -100,7 +100,12 @@ The most convenient way of dealing with add/edit is by means of a @ModelAttribut
 			try {
 				toEdit = userProfileRepository.findOne(id);
 			} catch (Exception e) {
-				// Do some logging
+				exception = e;
+			}
+			if (toEdit==null) {
+				log.error("Can't find UserProfile with id={} - (creating new)", id, exception);
+			} else {
+				log.debug("UserProfile {}-{} fetched from DB as ModelAttribute", id, toEdit.getPublicName());
 			}
 		}
 		if (toEdit==null) {
