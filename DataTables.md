@@ -56,6 +56,8 @@ The @Entity should be annotated with Jackson's @JsonView in order to return only
 		private String privateStuff;
 	...
 
+The `net.yadaframework.web.YadaJsonView` class contains some predefined json views that are used in some Yada classes, for example `YadaJsonView.WithLocalizedStrings.class`.
+
 ## HTML
 The quickest way to place a DataTable on page is to use a yada snippet:
 
