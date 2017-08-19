@@ -39,8 +39,9 @@ You could also write the standard DataTable markup of course.
 
 ## Javascript
 The yada.dataTableCrud() function initialises the table:
+
 	<script type="text/javascript" th:inline="javascript">
-	\/\/\<\![CDATA[
+	//<![CDATA[
 	$(function() {
 		yada.dataTableCrud($('#userTable'), 
 			[[@{/gestione/ajaxUserProfileTablePage}]], 
@@ -67,6 +68,7 @@ The yada.dataTableCrud() function initialises the table:
 	});
 	//]]>
 	</script>
+
 All fields are explained in yada.datatables.js
 
 ## @Controller
