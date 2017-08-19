@@ -59,7 +59,7 @@ The @Entity should be annotated with Jackson's @JsonView in order to return only
 ## HTML
 The quickest way to place a DataTable on page is to use a yada snippet:
 
-	<div th:replace="/yada/dataTableCrud::table(tableId='userTable',columns=${ {'ID','Abilitato','Alias','Email','Nome','Cognome','Tipo','Registrazione','Login'} })"></div>
+	<div th:replace="/yada/dataTableCrud::fragment(tableId='userTable',columns=${ {'ID','Abilitato','Alias','Email','Nome','Cognome','Tipo','Registrazione','Login'} })"></div>
 
 You could also write the standard DataTable markup of course.
 
