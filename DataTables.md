@@ -98,7 +98,10 @@ The yada.dataTableCrud() function initialises the table:
 	</script>
 
 All fields are explained in yada.datatables.js
-You can download language files from the DataTables [i18n](https://datatables.net/plug-ins/i18n/)page.
+
+You can download language files from the DataTables [i18n](https://datatables.net/plug-ins/i18n/) page. If you want to support many locales, store all files in the static i18n folder using `<locale>.lang` as the file name, then use the following javascript:
+
+    [[@{|/static/datatables-1.10.15/i18n/${#locale}.lang|}]]
 
 ## @Controller
 A few lines in the controller implement data fetch and pagination:
