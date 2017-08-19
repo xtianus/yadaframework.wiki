@@ -126,8 +126,8 @@ The userProfile is then injected in the add/edit methods or used to open an init
 		return "/gestione/fragments/userProfileEditForm";
 	}
 
-	@RequestMapping(value="/ajaxAddOrUpdateUserProfile", params={"yadaconfirmed"})
-	public String ajaxAddOrUpdateUserProfileConfirmed(@ModelAttribute("userProfile") UserProfile userProfile, BindingResult userProfileBinding, Model model) {
+	@RequestMapping("/ajaxAddOrUpdateUserProfile")
+	public String ajaxAddOrUpdateUserProfile(@ModelAttribute("userProfile") UserProfile userProfile, BindingResult userProfileBinding, Model model) {
 		ValidationUtils.rejectIfEmptyOrWhitespace(userProfileBinding, "userCredentials.username", "validation.value.empty");
     ...
 
