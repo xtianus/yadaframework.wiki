@@ -90,12 +90,15 @@ The yada.dataTableCrud() function initialises the table:
 				"title": [[#{button.delete}]]	// Tooltip
 			},
 			[ [ 2, 'desc' ] ], 
-			10);
+			10,
+			[[@{/static/datatables-1.10.15/i18n/italian.lang}]] // Optional language file
+			);
 	});
 	//]]>
 	</script>
 
 All fields are explained in yada.datatables.js
+You can download language files from the DataTables [i18n](https://datatables.net/plug-ins/i18n/)page.
 
 ## @Controller
 A few lines in the controller implement data fetch and pagination:
