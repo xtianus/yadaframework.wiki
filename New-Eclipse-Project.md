@@ -109,7 +109,8 @@ dependencies {
 		'org.springframework.data:spring-data-jpa:1.11.1.RELEASE',
 		'org.springframework.security:spring-security-web:4.2.2.RELEASE',
 		'org.hibernate:hibernate-entitymanager:5.2.9.Final',
-		'org.thymeleaf:thymeleaf-spring4:3.0.3.RELEASE'
+		'mysql:mysql-connector-java:5.1.41',
+   	        'org.thymeleaf:thymeleaf-spring4:3.0.3.RELEASE'
 	
 	// Needed in Tomcat 8 at runtime
 	runtime 'commons-beanutils:commons-beanutils:1.9.2'
