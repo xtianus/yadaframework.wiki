@@ -134,7 +134,7 @@ configurations {
 	}
 }
 dependencies {
-	hibtools files("$buildDir/classes/main") // Needed for yadaPersistenceUnit
+	hibtools files("$buildDir/classes/java/main") // Needed for yadaPersistenceUnit
 	hibtools 'org.hibernate:hibernate-tools:5.+'
 }
 task dbSchema(dependsOn: [classes], type: net.yadaframework.tools.YadaCreateDbSchemaTask) {
