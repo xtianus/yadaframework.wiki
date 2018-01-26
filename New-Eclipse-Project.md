@@ -110,7 +110,10 @@ dependencies {
 		'org.springframework.security:spring-security-web:4.2.2.RELEASE',
 		'org.hibernate:hibernate-entitymanager:5.2.9.Final',
 		'mysql:mysql-connector-java:5.1.41',
-   	        'org.thymeleaf:thymeleaf-spring4:3.0.3.RELEASE'
+ 		'com.fasterxml.jackson.core:jackson-annotations:2.9.+',
+		'com.fasterxml.jackson.core:jackson-core:2.9.+',
+		'com.fasterxml.jackson.core:jackson-databind:2.9.+',
+  	        'org.thymeleaf:thymeleaf-spring4:3.0.3.RELEASE'
 	
 	// Needed in Tomcat 8 at runtime
 	runtime 'commons-beanutils:commons-beanutils:1.9.2'
