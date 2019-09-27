@@ -1,4 +1,4 @@
-This is the YADAframework Wiki and contains old documentation that might still apply.
+This is the YadaFramework Wiki and contains old documentation that might still apply.
 As time goes by, the updated documentation will be available at http://yadaframework.net/
 
 # Table of Contents
